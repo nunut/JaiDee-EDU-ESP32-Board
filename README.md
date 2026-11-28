@@ -1,5 +1,4 @@
 # JaiDee-EDU-ESP32-Board
-# JaiDee-EDU-ESP32-Board
 
 **EDU Board V1.0 --- STEM Education, Electronics, IoT & Robotics
 Learning Platform**
