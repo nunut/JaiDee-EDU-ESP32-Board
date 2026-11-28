@@ -184,9 +184,9 @@ JaiDee-EDU-ESP32-Board/
 โครงสร้างนี้เป็นข้อเสนอสำหรับจัดระเบียบ Repository
 สามารถปรับตามไฟล์จริงของโครงการได้
 
-## 🚦 Project Status กำลังออกแบบ PCB Board
+## 🚦 Project Status 
 
-  รายการ                           สถานะ
+  รายการ                           กำลังออกแบบ PCB Board
   -------------------------------- ---------------------------
   EDU Board V1.0 concept           Defined
   ESP32 main controller            Defined
