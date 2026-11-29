@@ -1,239 +1,241 @@
 # JaiDee-EDU-ESP32-Board
 
-**EDU Board V1.0 --- STEM Education, Electronics, IoT & Robotics
-Learning Platform**
+**EDU Board – STEM Education, Electronics, IoT & Robotics Learning Platform**
 
-บอร์ดทดลองและพัฒนาต้นแบบที่ใช้ ESP32 เป็นหน่วยประมวลผล
-ออกแบบเพื่อสนับสนุนการเรียนรู้ด้านอิเล็กทรอนิกส์ ระบบสมองกลฝังตัว (Embedded Systems),
-IoT, Robotics และการสร้างโครงงาน (Project) โดยรวมวงจรพื้นฐานสำหรับรับสัญญาณ
-ขับโหลด ควบคุมมอเตอร์ และจัดการพลังงานไว้บนบอร์ดเดียว
-โครงการนี้เกิดจากมีนักศึกษามาทำบอร์ดเยอะมาก บางคน ให้ความเห็นว่าแพงไป สำหรับ design pcb ทางผมจึงมี idea ทำบอร์ด
-base line ที่ เป็นพื้นฐานที่บอร์ดต้องมี และใช้เกือบทุกโครงการ และแบ่งพื่นที่ไว้ทำ customize board ที่ออกแบบตามความต้องการ
-ได้อีกชั้นหนึ่ง ซึ่งจะทำให้ราคาลดลงไปได้มาก เนื่องจากพื้นฐานได้มีการวางไว้แล้ว
+แพลตฟอร์มบอร์ดทดลองและพัฒนาต้นแบบที่ใช้ ESP32 เป็นหน่วยประมวลผลหลัก ออกแบบมาเพื่อสนับสนุนการเรียนรู้ด้าน Electronics, Embedded Systems, IoT และ Robotics รวมถึงการพัฒนาโครงงานของนักเรียนและนักศึกษา
 
-> **สถานะเอกสาร:** Initial project documentation\
-> **Hardware version:** EDU Board V2.0\
-> **Project repository:** `JaiDee-EDU-ESP32-Board`
+## 1. Project Overview
 
-------------------------------------------------------------------------
-<p align="center">
-  <img src="images/PCBVersion2.png" width="45%">
-  <img src="PCBVersion2.png" width="45%">
-</p>
+โครงการนี้เกิดจากการที่มีนักเรียนและนักศึกษาจำนวนมากพัฒนาโครงงานอิเล็กทรอนิกส์และต้องออกแบบ PCB ใหม่สำหรับแต่ละโครงการ ซึ่งทำให้มีต้นทุนและระยะเวลาในการพัฒนาสูง
 
-## ✨ จุดเด่นของโครงการ
+JaiDee EDU Board จึงถูกออกแบบให้เป็น **Baseline Development Board** โดยแบ่งการออกแบบออกเป็น 2 ส่วนหลัก
 
--   🧠 **ESP32-based Platform** --- ใช้ ESP32
-    เป็นแพลตฟอร์มหลักสำหรับพัฒนาโปรแกรม
--   🔌 **USB Type-C Auto Program** ---
-    เชื่อมต่อคอมพิวเตอร์เพื่ออัปโหลดโปรแกรมผ่าน USB Type-C พร้อมระบบ Auto Program
--   ⚡ **Power Section** --- มีภาคจ่ายไฟและส่วนเชื่อมต่อแหล่งพลังงาน
--   📥 **Analog Interface x4** --- อินพุตอนาล็อก 2 ช่อง พร้อมวงจร Buffer และ 2 ช่อง สำหรับมี  Gain 10 100 เลือกได้
--   🔢 **Digital I/O** --- Digital Input 4 ช่อง และ Digital Output 4 ช่อง
--   🔄 **DC Motor Driver x 2** --- ควบคุมมอเตอร์ DC ได้ 2 ช่อง รองรับ
-    Forward/Backward
--   🤖 **Servo Interface x4** --- รองรับ Servo Motor 2 ช่อง พร้อมสัญญาณ PWM
-    5V
--   🛠️ **Customize PCB** --- สามารถใช้เป็นพื้นฐานในการออกแบบและปรับแต่ง PCB
-    ให้เหมาะกับโครงงาน
+- **Base Board:** รวมวงจรพื้นฐานที่จำเป็นและใช้งานร่วมกันได้ในโครงงานส่วนใหญ่ เช่น ESP32, Power Supply, Analog Input, Digital I/O, Motor Driver และ Servo Interface
+- **Customization Area:** พื้นที่สำหรับออกแบบวงจรเพิ่มเติมหรือปรับแต่ง PCB ให้ตรงกับความต้องการเฉพาะของแต่ละโครงงาน
 
-## 🧩 Hardware Features
+แนวทางนี้ช่วยลดงานออกแบบซ้ำ ลดต้นทุน PCB และทำให้ผู้เรียนสามารถมุ่งเน้นไปที่การพัฒนาฟังก์ชันของโครงงานได้มากขึ้น
 
-  ---------------------------------------------------------------------------------------
-  ส่วนการทำงาน                                  จำนวน รายละเอียด
-  --------------------- ---------------------------- ------------------------------------
-  Main Controller                                  1 ESP32
+## 2. Hardware Overview
 
-  Analog Input                                 2 ช่อง Buffer ช่วงสัญญาณ 0--3.29V
+**Hardware Platform:** ESP32  
+**Board Concept:** Modular Baseline + Customization Area  
+**Target Applications:** STEM, Electronics, IoT, Robotics และ Embedded Systems
 
-  Analog Gain                                    --- Gain 10 / 100 ตามข้อมูลการออกแบบ
+### Hardware Features
 
-  Digital Input                                4 ช่อง อินพุตดิจิทัล
+| Function | Quantity | Description |
+|---|---:|---|
+| Main Controller | 1 | ESP32 |
+| USB Programming | 1 | USB Type-C พร้อม Auto Program |
+| Analog Input | 4 | Analog Interface พร้อม Buffer และ Gain Selection |
+| Digital Input | 4 | Digital Input Interface |
+| Digital Output | 4 | 5V Output ผ่าน NPN Transistor Driver |
+| DC Motor Driver | 2 | Forward / Backward Control |
+| Servo Interface | 2 | PWM Signal พร้อม 5V Supply |
+| Power Input | 1 | DC Adapter 12V |
+| Battery Interface | 1 | รองรับแนวคิดแบตเตอรี่ 3 เซลล์ รายละเอียดรอยืนยัน |
+| Customization Area | 1 | พื้นที่สำหรับเพิ่มเติมวงจรเฉพาะโครงงาน |
 
-  Digital Output                               4 ช่อง Output 5V ผ่านวงจรขับ Transistor แบบ
-                                                     NPN
+### 2.1 Analog Interface
 
-  DC Motor Driver                              2 ช่อง ควบคุม Forward / Backward
+รองรับ Analog Input จำนวน 4 ช่อง แบ่งเป็น
 
-  DC Motor Current                               --- ปรับได้ประมาณ 1--2A ตามข้อมูลการออกแบบ
+- Analog Input 2 ช่อง พร้อม Buffer
+- Analog Input 2 ช่อง พร้อมวงจรเลือก Gain 10 และ 100
 
-  Servo Motor                                  4 ช่อง PWM Servo 5V
+รายละเอียดเบื้องต้น:
+- ช่วงแรงดันอินพุตที่ระบุ: 0–3.29V
+- ช่วงสัญญาณที่ต้องการรองรับ: 1mV–3.3V
 
-  Programming Interface                            1 USB Type-C พร้อม Auto Program
+**หมายเหตุ:** ช่วงแรงดัน ความแม่นยำ ความละเอียด Input Impedance และ Gain จริง ต้องยืนยันจาก Schematic และผลทดสอบวงจร
 
-  Power Input                                    --- DC Adapter 12V / DC Input 12V
+### 2.2 Digital I/O
 
-  Battery                                        --- มีการระบุแบตเตอรี่ 3
-                                                     เซลล์ในแนวคิดการออกแบบ ---
-                                                     รายละเอียดชนิดเซลล์และการต่อวงจรรอยืนยัน
-  ---------------------------------------------------------------------------------------
+รองรับ Digital Interface รวม 8 ช่อง
 
-### Analog Input
+| Interface | Quantity | Description |
+|---|---:|---|
+| Digital Input | 4 | รับสัญญาณดิจิทัล |
+| Digital Output | 4 | Output 5V ผ่านวงจร NPN Transistor Driver |
 
--   Analog Input จำนวน 4 ช่อง
--   วงจร Buffer รองรับช่วงสัญญาณที่ระบุไว้ 0--3.29V
--   มีตัวเลือก Gain 10 และ 100
--   ช่วงสัญญาณ/ความไวที่ระบุในข้อมูลเบื้องต้น: 1mV--3.3V
+GPIO ของ ESP32 ทำงานที่ระดับ Logic 3.3V และไม่ใช่ 5V-tolerant ดังนั้นการเชื่อมต่ออุปกรณ์ภายนอกต้องผ่านวงจรปรับระดับหรือวงจรขับที่เหมาะสม
 
-**หมายเหตุ:** โปรดตรวจสอบช่วงแรงดันจริง, ค่า Gain, ความละเอียด, Input
-impedance และข้อจำกัดของวงจรจาก Schematic ก่อนนำไปใช้งานจริง
+### 2.3 DC Motor Driver
 
-### Digital I/O
+รองรับ DC Motor จำนวน 2 ช่อง
 
--   Digital Input จำนวน 4 ช่อง
--   Digital Output จำนวน 4 ช่อง
--   Output ใช้วงจรขับ Transistor แบบ NPN
--   ระบุระดับ Output 5V ในข้อมูลการออกแบบ
+- ควบคุมทิศทาง Forward / Backward
+- รองรับการควบคุมความเร็วตามความสามารถของ Driver
+- กระแสขับที่ระบุในแนวคิดการออกแบบประมาณ 1–2A
 
-**หมายเหตุ:** ระดับแรงดันและกระแสที่ขา Output เป็นคุณสมบัติของวงจรขับ ไม่ควรสรุปว่า
-GPIO ของ ESP32 เป็นสัญญาณ 5V-tolerant โปรดตรวจสอบ Schematic
-และข้อกำหนดของอุปกรณ์ก่อนต่อใช้งาน
+กระแสใช้งานจริงขึ้นอยู่กับ Motor Driver, PCB Layout, ระบบระบายความร้อน และแหล่งจ่ายไฟ
 
-### DC Motor Driver
+### 2.4 Servo Interface
 
--   รองรับ DC Motor จำนวน 2 ช่อง
--   ควบคุมทิศทาง Forward / Backward
--   มีการระบุช่วงปรับกระแส 1--2A
+รองรับ Servo Motor จำนวน 2 ช่อง
 
-**ข้อควรระวัง:** กระแสใช้งานต่อเนื่องและกระแสเริ่มหมุนขึ้นอยู่กับวงจรขับ, อุปกรณ์กำลัง,
-PCB trace, ระบบระบายความร้อน และแหล่งจ่ายไฟ
-ควรตรวจสอบผลทดสอบและข้อกำหนดจริงก่อนใช้งานกับมอเตอร์
+- PWM Control
+- Servo Supply 5V
+- ใช้ร่วมกับระบบควบคุมจาก ESP32
 
-### Servo Motor
+ควรออกแบบแหล่งจ่ายไฟให้รองรับกระแสเริ่มต้นและกระแส Stall ของ Servo รวมถึงเชื่อมต่อ Ground ร่วมกันอย่างเหมาะสม
 
--   รองรับ Servo Motor จำนวน 4 ช่อง
--   สัญญาณควบคุม PWM
--   ระบุแรงดันส่วน Servo 5V
+### 2.5 Power & Programming
 
-ควรใช้แหล่งจ่ายไฟที่รองรับกระแสรวมของ Servo และต่อ GND ร่วมกันตามข้อกำหนดของวงจร
+**Power Section**
+- DC Adapter Input 12V
+- Power Management และ Power Distribution
+- Battery Interface สำหรับแบตเตอรี่ 3 เซลล์ตามแนวคิดการออกแบบ
 
-### Power & Programming
+**Programming Interface**
+- USB Type-C
+- USB Programming Interface
+- Auto Program สำหรับอัปโหลด Firmware
 
--   มีสวิตช์เปิด/ปิดระบบตามการออกแบบ
--   รองรับ DC Adapter 12V และ DC Input 12V
--   มีการระบุแบตเตอรี่ 3 เซลล์ในแนวคิดการออกแบบ
--   USB Type-C สำหรับเชื่อมต่อคอมพิวเตอร์และ Auto Program
+รายละเอียดวงจร USB-to-UART, การจัดการพลังงานจาก USB และ Battery Charging จะระบุเพิ่มเติมเมื่อ Hardware Design ได้รับการยืนยัน
 
-**ข้อมูลที่ต้องยืนยันก่อนเผยแพร่เป็นสเปกใช้งานจริง:** ชนิดและรูปแบบการต่อแบตเตอรี่,
-วงจรชาร์จ/ป้องกันแบตเตอรี่, ช่วงแรงดันอินพุต, กระแสสูงสุดของภาคจ่ายไฟ และการจ่ายไฟผ่าน
-USB
+## 3. Customization PCB
 
-------------------------------------------------------------------------
+หนึ่งในวัตถุประสงค์หลักของโครงการคือการนำ Base Board ไปใช้เป็นพื้นฐานในการพัฒนา PCB สำหรับโครงงานเฉพาะทาง
 
-## 🎯 Use Cases
+ตัวอย่างการปรับแต่ง ได้แก่
 
--   🎓 STEM Education และการเรียนการสอน
--   🔬 ทดลองวงจรอิเล็กทรอนิกส์และเซนเซอร์
--   🌐 IoT และ Smart Device
--   🤖 Robotics และระบบควบคุมมอเตอร์
--   🧪 Embedded System และ Microcontroller
--   🚀 Prototype และโครงงานนักเรียน/นักศึกษา
--   🛠️ พัฒนาต่อยอดเป็นอุปกรณ์เฉพาะทาง
+- เพิ่มหรือลด Analog / Digital Input และ Output
+- เพิ่ม Sensor และ Actuator
+- เพิ่ม Motor Driver หรือวงจรควบคุมเฉพาะทาง
+- เพิ่ม Communication Interface เช่น RS485, UART, SPI และ I2C
+- ปรับเปลี่ยน Connector และรูปแบบการเชื่อมต่อ
+- ออกแบบวงจรเฉพาะตามข้อกำหนดของโครงงาน
+- จัดทำ PCB Layout และไฟล์สำหรับกระบวนการผลิต
 
-## 🛠️ Customize PCB Service
+### แนวทางการพัฒนา
 
-มีแนวทางให้บริการออกแบบและปรับแต่ง PCB โดยใช้ EDU Board V1.0 เป็นพื้นฐาน
-เพื่อให้เหมาะสมกับความต้องการของแต่ละโครงงาน เช่น
+1. เลือก Base Board ที่เหมาะสมกับโครงงาน
+2. วิเคราะห์ความต้องการและ Interface ของอุปกรณ์
+3. ออกแบบวงจรเพิ่มเติมใน Customization Area
+4. ปรับปรุง Schematic และ PCB Layout
+5. ตรวจสอบและทดสอบการทำงาน
+6. จัดเตรียมไฟล์สำหรับผลิต PCB
 
--   ปรับเปลี่ยนฟังก์ชันและวงจรตามการใช้งาน
--   เพิ่มหรือลด Input / Output
--   เพิ่ม Sensor, Actuator หรือวงจรขับอุปกรณ์
--   ปรับรูปแบบ Connector และการจัดวางอุปกรณ์
--   เตรียมไฟล์สำหรับกระบวนการผลิต PCB
+แนวทางนี้ช่วยให้สามารถนำวงจรพื้นฐานกลับมาใช้ซ้ำได้ โดยไม่จำเป็นต้องออกแบบระบบทั้งหมดใหม่ในทุกโครงงาน
 
-รายละเอียดขอบเขตงาน, ไฟล์ต้นฉบับ, ค่าใช้จ่าย และเงื่อนไขการผลิต
-ให้ตกลงเป็นรายโครงการ
+## 4. Development Environment
 
-## 💻 Development Environment
+รองรับการพัฒนา Firmware ด้วยเครื่องมือที่รองรับ ESP32 เช่น
 
-แพลตฟอร์มนี้ใช้ ESP32 เป็นฐานการพัฒนา
-โดยสามารถเตรียมตัวอย่างโปรแกรมสำหรับสภาพแวดล้อมที่รองรับ ESP32 ได้ เช่น
+- Arduino IDE
+- ESP-IDF
 
--   Arduino IDE
--   ESP-IDF
+ตัวอย่างโปรแกรมที่วางแผนจัดเตรียม:
+- Digital Input / Output
+- Analog Input
+- PWM Control
+- DC Motor Control
+- Servo Control
+- Sensor Interface
+- IoT Communication
 
-> ความเข้ากันได้ของบอร์ด, การตั้งค่า USB/UART, หมายเลข GPIO และตัวอย่างโปรแกรม
-> จะระบุเพิ่มเติมเมื่อมี Pin Map และไฟล์ Hardware Release ที่ยืนยันแล้ว
+หมายเลข GPIO, Pin Mapping และการตั้งค่าการเชื่อมต่ออุปกรณ์จะอ้างอิงจาก Hardware Revision ที่ผ่านการยืนยันแล้ว
 
-## 📁 Suggested Repository Structure
+## 5. Repository Structure
 
-``` text
+```text
 JaiDee-EDU-ESP32-Board/
+│
 ├── README.md
+│
 ├── hardware/
 │   ├── schematic/
 │   ├── pcb/
 │   ├── gerber/
 │   └── bom/
+│
 ├── firmware/
 │   ├── examples/
 │   │   ├── digital_io/
 │   │   ├── analog_input/
 │   │   ├── dc_motor/
-│   │   └── servo/
+│   │   ├── servo/
+│   │   └── sensor/
 │   └── README.md
+│
 ├── docs/
 │   ├── getting-started.md
 │   ├── pinout.md
 │   ├── hardware-specification.md
 │   └── safety.md
+│
 ├── images/
+│   └── PCBVersion2.png
+│
 └── LICENSE
 ```
 
-โครงสร้างนี้เป็นข้อเสนอสำหรับจัดระเบียบ Repository
-สามารถปรับตามไฟล์จริงของโครงการได้
+## 6. Project Status
 
-## 🚦 Project Status 
+| Item | Status |
+|---|---|
+| EDU Board Baseline Concept | Defined |
+| ESP32 Main Controller | Defined |
+| Analog Interface | Preliminary Design |
+| Digital I/O | Preliminary Design |
+| DC Motor Driver | Preliminary Design |
+| Servo Interface | Preliminary Design |
+| Power Management | Requires Verification |
+| Battery Charging & Protection | Requires Verification |
+| GPIO Pin Mapping | In Progress |
+| Schematic | In Progress |
+| PCB Layout | In Progress |
+| BOM | Pending |
+| Firmware Examples | Planned |
+| User Documentation | Planned |
 
-  รายการ                           กำลังออกแบบ PCB Board
-  -------------------------------- ---------------------------
-  EDU Board V1.0 concept           Defined
-  ESP32 main controller            Defined
-  Analog / Digital I/O features    Preliminary specification
-  DC Motor / Servo features        Preliminary specification
-  Power details                    Requires verification
-  GPIO Pin Map                     To be documented
-  Schematic and PCB source         To be added
-  BOM and component part numbers   To be added
-  Firmware examples                To be added
-  User guide and test results      To be added
+## 7. Specifications to Be Confirmed
 
-## ⚠️ Safety & Usage Notes
+ข้อมูลต่อไปนี้ต้องผ่านการตรวจสอบจาก Schematic, PCB และการทดสอบ Hardware ก่อนประกาศเป็นคุณสมบัติอย่างเป็นทางการ
 
-1.  ตรวจสอบแรงดันและขั้วไฟก่อนจ่ายไฟเข้าบอร์ดทุกครั้ง
-2.  ห้ามจ่ายแรงดันเกินพิกัดของ ESP32 และวงจรอินพุต
-3.  ตรวจสอบกระแสรวมของมอเตอร์และ Servo ให้เหมาะสมกับภาคจ่ายไฟ
-4.  ตรวจสอบอุณหภูมิของอุปกรณ์กำลังและลายทองแดงเมื่อใช้งานโหลดต่อเนื่อง
-5.  อย่าต่อหรือถอดมอเตอร์ขณะวงจรกำลังทำงาน หากอาจทำให้เกิดแรงดันกระชาก
-6.  ใช้ข้อมูล Schematic, Datasheet และผลทดสอบของบอร์ด Revision
-    ที่ใช้งานจริงเป็นหลัก
+- ESP32 Module รุ่นและ GPIO Mapping
+- USB-to-UART และ Auto Program Circuit
+- Analog Buffer และ Gain Selection
+- Input Voltage และ Input Protection
+- Digital Input / Output Electrical Characteristics
+- Motor Driver รุ่นและกระแสใช้งานต่อเนื่อง
+- Servo Power Supply และกระแสสูงสุด
+- Battery Configuration และ BMS
+- Battery Charger และ Charging Current
+- Power Distribution และกระแสสูงสุดของระบบ
+- PCB Dimensions, Connector และ BOM
 
-## 📌 Specifications To Be Confirmed
+## 8. Safety & Usage
 
-ข้อมูลต่อไปนี้ยังไม่ควรถือเป็นสเปกที่ยืนยันแล้ว จนกว่าจะตรวจสอบจาก Schematic, PCB
-และการทดสอบจริง:
+1. ตรวจสอบแรงดันและขั้วไฟก่อนจ่ายไฟเข้าบอร์ด
+2. ห้ามป้อนแรงดันเกินพิกัดของ ESP32 และวงจร Input
+3. GPIO ของ ESP32 ไม่รองรับสัญญาณ 5V โดยตรง
+4. ตรวจสอบกระแสรวมของ Motor และ Servo ก่อนใช้งาน
+5. ตรวจสอบอุณหภูมิของอุปกรณ์กำลังและลายทองแดงเมื่อใช้งานต่อเนื่อง
+6. หลีกเลี่ยงการต่อหรือถอด Motor ขณะวงจรกำลังทำงาน
+7. ใช้ Battery, BMS และ Charger ที่มีคุณสมบัติเหมาะสมกับระบบ
+8. อ้างอิง Schematic และ Hardware Revision ที่ใช้งานจริงเสมอ
 
--   ESP32 module รุ่นย่อยและ GPIO mapping
--   USB-to-UART IC และวงจร Auto Program
--   แรงดัน/กระแสสูงสุดของแต่ละ Input และ Output
--   รายละเอียดวงจร Analog Buffer และ Gain
--   รุ่น Driver ของ DC Motor และกระแสต่อเนื่อง
--   กระแสรวมที่รองรับสำหรับ Servo
--   รูปแบบแบตเตอรี่ 3 เซลล์และวงจรชาร์จ/ป้องกัน
--   ขนาด PCB, Connector, BOM และข้อกำหนดการผลิต
+## 9. Contributing
 
-## 🤝 Contributing
+ยินดีรับข้อเสนอแนะและการมีส่วนร่วมในการพัฒนาแพลตฟอร์ม ทั้งด้าน Hardware, Firmware, Documentation และตัวอย่างโครงงาน
 
-ยินดีรับข้อเสนอแนะเพื่อพัฒนาสื่อการเรียนรู้ ตัวอย่างโปรแกรม คู่มือ และโครงงานที่ต่อยอดจาก
-EDU Board V1.0
+การเสนอปรับปรุงควรระบุ:
+- Hardware Revision
+- รายละเอียดการใช้งาน
+- ปัญหาหรือข้อเสนอแนะ
+- Schematic หรือข้อมูลประกอบที่เกี่ยวข้อง
 
-หากต้องการเสนอการปรับปรุง กรุณาระบุรายละเอียดการใช้งาน, Revision ของบอร์ด
-และข้อมูลประกอบให้ชัดเจน
+## 10. Project Vision
 
+JaiDee EDU Board มุ่งพัฒนาเป็นแพลตฟอร์ม Hardware พื้นฐานสำหรับการเรียนรู้และสร้างต้นแบบที่สามารถนำกลับมาใช้ซ้ำและต่อยอดได้
 
+แทนที่จะเริ่มออกแบบ PCB ใหม่ทุกครั้ง ผู้พัฒนาสามารถใช้ Base Board ที่มีวงจรพื้นฐานครบถ้วน แล้วเพิ่มเติมเฉพาะส่วนที่จำเป็นสำหรับแต่ละโครงงาน
 
-------------------------------------------------------------------------
+ช่วยลดต้นทุน ลดเวลาในการพัฒนา และเพิ่มโอกาสให้นักเรียนและนักศึกษาได้ลงมือสร้างผลงานจริง
 
-**JaiDee-EDU-ESP32-Board**\
+---
+
+**JaiDee-EDU-ESP32-Board**  
 *Learn • Build • Prototype • Innovate*
