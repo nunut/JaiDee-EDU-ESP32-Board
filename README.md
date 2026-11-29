@@ -17,8 +17,8 @@ base line ที่ เป็นพื้นฐานที่บอร์ดต
 
 ------------------------------------------------------------------------
 <p align="center">
-  <img src="images/edu-board-top.jpg" width="45%">
-  <img src="EDU Board V1.0 STEM Learning Poster.png" width="45%">
+  <img src="images/PCBVersion2.png" width="45%">
+  <img src="PCBVersion2.png" width="45%">
 </p>
 
 ## ✨ จุดเด่นของโครงการ
