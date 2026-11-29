@@ -12,7 +12,7 @@ base line ที่ เป็นพื้นฐานที่บอร์ดต
 ได้อีกชั้นหนึ่ง ซึ่งจะทำให้ราคาลดลงไปได้มาก เนื่องจากพื้นฐานได้มีการวางไว้แล้ว
 
 > **สถานะเอกสาร:** Initial project documentation\
-> **Hardware version:** EDU Board V1.0\
+> **Hardware version:** EDU Board V2.0\
 > **Project repository:** `JaiDee-EDU-ESP32-Board`
 
 ------------------------------------------------------------------------
@@ -32,7 +32,7 @@ base line ที่ เป็นพื้นฐานที่บอร์ดต
 -   🔢 **Digital I/O** --- Digital Input 4 ช่อง และ Digital Output 4 ช่อง
 -   🔄 **DC Motor Driver x 2** --- ควบคุมมอเตอร์ DC ได้ 2 ช่อง รองรับ
     Forward/Backward
--   🤖 **Servo Interface x4** --- รองรับ Servo Motor 4 ช่อง พร้อมสัญญาณ PWM
+-   🤖 **Servo Interface x4** --- รองรับ Servo Motor 2 ช่อง พร้อมสัญญาณ PWM
     5V
 -   🛠️ **Customize PCB** --- สามารถใช้เป็นพื้นฐานในการออกแบบและปรับแต่ง PCB
     ให้เหมาะกับโครงงาน
