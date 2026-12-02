@@ -17,7 +17,7 @@ base line ที่ เป็นพื้นฐานที่บอร์ดต
 
 ------------------------------------------------------------------------
 <p align="center">
-  <img src="images/edu-board-top.jpg" width="45%">
+  <img src="images/3da50f01-0c88-40e5-9ede-002d4067cd86.png" width="45%">
   <img src="EDU Board V1.0 STEM Learning Poster.png" width="45%">
 </p>
 
